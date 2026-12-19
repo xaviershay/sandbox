@@ -1,0 +1,36 @@
+setcpm(130/4)
+const dbank = "tr909"
+const kick = s("bd*4").bank(dbank).duckorbit(2).duckattack(0.2).duckdepth(0.7)
+const kit = stack(
+  s("[- hh]*4"),
+  s("[- cp]*2"),
+).bank(dbank)
+const extraClaps = 
+    s("cp:4!16?")
+  .degradeBy(slider(0.817, 0, 1))
+  .bank(dbank)
+  .gain(0.2)
+
+const bass = note("<c2 c2 g2 c2 eb2 c2 c2>*16").sound("sawtooth")
+  .add(note("0,.2"))
+  .lpf(200).lpenv(tri.range(2.5, 5).slow(8))
+  .orbit(2)
+const rainbowCSS = "red orangered darkorange orange gold yellow greenyellow chartreuse lime springgreen cyan deepskyblue dodgerblue blue indigo violet"
+const fill1 = n(run(16)).scale("c:minor:pentatonic").s("sawtooth").delay(.7).room(1).orbit(2).mask("[0 0 0 1]/4").color(rainbowCSS)
+const perc =  n("<3 - 1>*16").sound("casio").hpf(4200).gain(0.3).restart("x")
+const drone = stack(
+  note("c5").vib(0.5),
+  note("eb5").vib(0.6)
+  ).sound("triangle").lpf(500).room(1).gain(0.15).orbit(2)
+
+const fx = note("c2").sound("crow").chop(16).mask("[1 0 1 0]/4").gain(0.6).delay(0.5).room(0.5).orbit(2)
+$: arrange(
+  [4, kick],
+  [4, stack(kick.lastOf(4, x => x.mask(binary(2**8))), kit)],
+  [8, stack(kick, kit, extraClaps, bass, drone)],
+  [16, stack(stack(kick, kit, extraClaps, bass, perc, fx).firstOf(16, x => x.hush()), stack(fill1
+                                                                                //.color(rainbowCSS).pianoroll()
+                                                                                , drone))],
+  [16, stack(fill1)]
+  )
+
