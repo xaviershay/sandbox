@@ -1,0 +1,22 @@
+setCps(155/60/4)
+
+$: sound("sbd*<4 4 4 4>").duck(2).duckdepth(0.6)
+
+$: note("c2!8").sound("saw").lpf(200).lpenv(3).decay(0.3).orbit(2)
+$: note("<0 4 0 7 0>*16").trans(7).scale("c:minor").sound("saw").rib(1,2)
+  .superimpose(x => x.scaleTranspose("<4!3 5>"))
+  .lpf(200)
+  .lpenv(2.5)
+  .decay(0.08)
+  .phaser(1)
+  .room(1)
+  .orbit(2)
+
+$: n(irand(10).seg(16)).sound('clave').delay(0.3).rib(1, 4).gain(0.6)
+$: n(irand(10).seg(4)).scale("c:minor").scaleTranspose(14).rib(1, 4).pan(rand).gain(0.7).room(2)
+  .sound("xylophone_soft_pp")
+
+$: note('c5').sound('ocarina').gain(tri.range(0.2, 0.4).slow(4)).room(1)
+
+$: n(irand(10).seg(16)).slow(2).rib(1, 4).sound("siren").gain(0.3).delay(0.2).pan(rand).room(1)
+$: sound("crow?").speed(0.8).chop(16).sometimes(rev).sometimes(ply("2")).room(2).gain(0.25).delay(0.7)

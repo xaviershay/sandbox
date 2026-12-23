@@ -1,0 +1,22 @@
+setCps(130/60/4)
+
+$: sound("sbd!4").duck("2:3").duckdepth(.7).duckattack(0.3)
+$: note("d2 d2 a2 g2").ply("16").add(note("0,0.08")).trans(-12).s("saw").slow(4).orbit(2).decay(.2)
+  .lpf(slider(19.95,0,50).pow(2))
+  .fm(5)
+  .distort("2:0.2")
+  .lpenv(3)
+
+$: note(irand(10).seg(16).rib(1,4)).trans(7).scale("<d d a g>:major:pentatonic").add(note("0,0.1")).sound("square")
+    .delay(0.5)
+    .lpf(800)
+    .room(1).attack(0.05).decay(0.5).orbit(3)
+    .gain(0.6)
+    .pan(rand)
+
+$: note(irand(10).seg(16).rib(11,4)).trans(7).scale("<d d a g>:major:pentatonic").add(note("0,0.1")).sound("square")
+    .delay(0.5)
+    .gain(0.6)
+    .pan(rand)
+    .lpf(800)
+    .room(1).attack(0.05).decay(0.5).orbit(3)

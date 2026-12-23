@@ -1,0 +1,22 @@
+setCps(145/60/4)
+
+const t = -5
+
+$: sound("[bd - - -] [- - bd -] [- - <- - - bd> -] [<- bd> - <- - - bd> <- - - bd>]").bank("RolandTR909")
+  .distort("2:0.6")._scope()
+$: s("white!16").decay(0.07).gain("[1 0.2 0.4 0.2]*4")
+$: stack(
+  sound("sd").beat(1,2),
+  sound("sd").beat(1,2),
+  sound("cp").beat(1,2)
+).bank("RolandTR909").delay(0.2).delaytime(0.06)
+
+$: note("<f2 f2 db2 [[eb2@11 f3 eb3 f3 c3 bb2]]>").trans(t).slow(2).sound("sin").gain(1.4)
+  ._punchcard({ overscan: 2, cycles: 8 })
+$: note("<[f2,a3,f4] [ab2,bb3,f4] [db2,ab3,f4] [eb2,bb3,f4]>").trans(2).slow(2).sound('square').orbit(2)._punchcard()
+  .add(note("0,0.2"))
+  .adsr(".15:.1:.4:.3").gain(slider(0.328, 0, 1))
+  .room(0.5)
+  .phaser(0.6)
+  .lpf(slider(6030,0,10000))
+  .hpf(slider(207,0,1000))

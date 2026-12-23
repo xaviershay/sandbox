@@ -1,0 +1,20 @@
+setCps(124/60/4)
+
+S$: note("ab2!8").add(note("0,0.1")).trans(12).sound("saw")
+  .hpf(slider(561,0,1000))
+  .lpf(slider(465,0,3000)).lpenv(0.5).attack(0.03).decay(0.3).room(1)
+  .fm(rand.range(2,30))
+  .phaser(slider(5.05,0,10))
+
+S$: stack(
+     note("[ab2,eb3,b3,gb4]@15 - ").slow(4).add(note("0,0.2")).sound("wt_digital")
+  )
+  .gain(0.1)
+  .wt(tri.range(0,100))
+  .attack(0.5).release(0.8)
+  .lpf(500)
+  .room(1)
+
+S$: note("<<bb3 b3 bb3 gb4@4 ->*8 - - ->").trans(-12).sound("psaltery_pluck").room(2).delay(0.5)
+
+S$: sound("gong:2@15 -").slow(4).attack(2.0).release(1.0).speed(0.5).room(0.5).phaser(perlin.range(0.3,0.8)).gain(1.2)
