@@ -4,6 +4,7 @@ GEM
     algorithms (1.0.0)
     coderay (1.1.3)
     method_source (1.0.0)
+    ostruct (0.6.3)
     pry (0.14.2)
       coderay (~> 1.1)
       method_source (~> 1.0)
@@ -16,11 +17,12 @@ PLATFORMS
 
 DEPENDENCIES
   algorithms
+  ostruct
   pry
   pry-nav
 
 RUBY VERSION
-   ruby 3.3.14p208
+  ruby 4.0.10p0
 
 BUNDLED WITH
-   2.4.5
+  4.0.20

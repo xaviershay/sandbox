@@ -22,4 +22,4 @@ DEPENDENCIES
   sqlite3 (~> 2.10.2)
 
 BUNDLED WITH
-   2.6.2
+  4.0.20
