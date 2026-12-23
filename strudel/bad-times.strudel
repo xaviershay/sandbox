@@ -1,0 +1,18 @@
+setCps(100/60/4)
+
+$: sound("[- gm_breath_noise:2]*4").hpf(rand.range(1000,2000)).decay(0.3)
+$: sound("sbd!4").duck(2).duckattack(0.45)
+$: sound("supersaw").orbit(2).lpf(400).fm(3)
+$: sound("[- white]!2").add(note("0,0.1")).decay(0.08).gain(0.6)
+$: sound("[- white*2]!4").decay(0.01).speed(1.5).gain(0.8)
+$: sound("- - - slapstick:2").delay(0.3).delaytime(0.1).gain(0.5).room(0.3).mask("<0 1 0 0>*2")
+$: note("- - c2*4 c#2*4").add(note("-12.03,0,0.04")).sound("square").mask("<0!3 1>*2").decay(0.3).lpf(1000).lpenv(1.8).gain(0.4)
+    .room(0.5).release(0.2).distort("2:.2").distorttype("asym").phaser(0.2)
+
+$: n(irand(6).add(1).seg(4)).sound("[- shaker_large?]!2").fast(2).gain(0.3).delay(0.8).delaytime(0.07).decay(.2).room(0.3).pan(rand)
+
+$: sound("gong:2").mask("<1 0 0 0>").attack(0.7).speed(0.6).room(2).roomsize(10).gain(0.3).orbit(3)
+
+$: note("c,eb4,g").trans(-12).gain(0.1).sound("saw").attack(0.7).decay(1.7).lpf(slider(529.6, 200,1000)).room(1)
+
+$: sound("tambourine:1*16").gain("[0.3 0.2 0.5 0.2]*4").decay(0.2).room(0.3)
