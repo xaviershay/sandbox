@@ -6,9 +6,11 @@ GEM
     base64 (0.3.0)
     connection_pool (3.0.3)
     domain_name (0.7.20261117)
-    highline (1.7.8)
+    highline (3.1.2)
+      reline
     http-cookie (1.1.6)
       domain_name (~> 0.5)
+    io-console (0.9.6)
     logger (1.7.0)
     mechanize (2.14.4)
       addressable (~> 2.8)
@@ -37,6 +39,8 @@ GEM
       racc (~> 1.4)
     public_suffix (7.1.0)
     racc (1.8.1)
+    reline (0.8.0)
+      io-console (~> 0.9)
     rubyntlm (0.6.8)
       base64
     webrick (1.9.2)
@@ -48,6 +52,7 @@ PLATFORMS
 DEPENDENCIES
   highline
   mechanize
+  webrick
 
 BUNDLED WITH
-   2.5.22
+  4.0.20
