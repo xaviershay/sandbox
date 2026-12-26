@@ -18,7 +18,7 @@ if [[ ${1:-} == "-h" || ${1:-} == "--help" || ${1:-} == "" ]]; then
 fi
 
 URL="$1"
-REMOTE_HOST="${REMOTE_HOST:-192.168.1.6}"
+REMOTE_HOST="${REMOTE_HOST:-192.168.1.8}"
 PHOTO_SRC="${PHOTO_SRC:-/mnt/c/Users/Xavier/Photos/Gallery/*.jpg}"
 
 # Resolve repo paths
@@ -97,9 +97,5 @@ else
 fi
 
 echo "==> Running remote update"
-ssh "$REMOTE_HOST" "cd code/bird-gallery && bin/update"
-
-echo "==> Starting remote dev with port forwarding localhost:8787 -> $REMOTE_HOST:8787"
-echo "    Press Ctrl+C to stop the forwarded dev session."
-ssh -L 8787:localhost:8787 "$REMOTE_HOST" "cd code/bird-gallery && bin/dev"
+ssh "$REMOTE_HOST" "cd code/bird-gallery && distrobox enter ubuntu -- bin/update"
 
