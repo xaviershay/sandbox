@@ -1,0 +1,18 @@
+#N canvas 771 439 802 514 12;
+#X obj 19 202 gate4;
+#A saved 0 1 0 1 0;
+#X obj 63 132 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
+#X obj 19 275 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
+#X obj 19 104 metro 500;
+#X obj 19 74 loadbang;
+#X text 93 105 Clock. Advance the step and bang if toggled on.;
+#X text 19 28 Programmable via MIDI when SET toggle is on. c3 to f3 presses will toggle respective step., f 45;
+#X text 17 6 4-step gate sequencer;
+#X text 94 132 Reset. Next clock signal will trigger the first step.;
+#X obj 108 155 tgl 19 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000 0 1;
+#X text 137 154 Set. Linked to SET toggle.;
+#X connect 0 0 2 0;
+#X connect 1 0 0 1;
+#X connect 3 0 0 0;
+#X connect 4 0 3 0;
+#X connect 9 0 0 2;
