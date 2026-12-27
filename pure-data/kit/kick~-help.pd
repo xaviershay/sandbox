@@ -1,0 +1,17 @@
+#N canvas 147 302 664 559 12;
+#X obj 26 157 kick~, f 6;
+#X text 24 12 Additive synthesis kick drum.;
+#X obj 26 41 bng 19 250 50 0 empty empty empty 0 -10 0 12 #fcfcfc #000000 #000000;
+#X obj 26 184 output~;
+#X msg 39 70 200;
+#X text 77 70 Decay;
+#X msg 52 97 20;
+#X text 86 98 Pitch;
+#X msg 65 123 1000;
+#X text 106 122 Filter Cutoff;
+#X text 56 41 Trigger;
+#X connect 0 0 3 0;
+#X connect 2 0 0 0;
+#X connect 4 0 0 1;
+#X connect 6 0 0 2;
+#X connect 8 0 0 3;
